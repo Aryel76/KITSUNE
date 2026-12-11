@@ -4,3 +4,5 @@ Rediseño funcional inspirado en Files by Google, SD Maid SE y gestores de apps.
 3.1: limpieza unificada, protección de duplicados, servicio Shizuku restringido y publicación condicionada a prueba de emulador. Sin eliminación de apps del sistema: desactivación reversible. Caché directa solo en Android 13+ cuando el comando declara soporte.
 
 3.2: flujo de limpieza rápida inspirado en AVG Cleaner, con recomendación conservadora de temporales antiguos de Descargas, revisión separada de archivos personales y solicitud oficial de Android para limpieza de caché externa (Android 11+, disponibilidad del fabricante). No garantiza acceso a caché interna. Prueba automatizada verifica que un APK de respaldo y un documento permanezcan intactos.
+
+4.0: panel propio inspirado funcionalmente en AVG Cleaner, estadísticas de tamaño y caché mediante StorageStatsManager, uso observado en 30 días con permiso explícito, clasificación de apps y limpieza externa oficial. Sin código ni marca AVG. No se promete limpieza interna universal ni se elimina software sin confirmación.
