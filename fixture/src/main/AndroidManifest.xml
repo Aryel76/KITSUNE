@@ -1,0 +1,1 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"><application android:label="KITSUNE QA Fixture" android:theme="@android:style/Theme.Material.Light.NoActionBar"><activity android:name=".Fixture" android:exported="true"/></application></manifest>

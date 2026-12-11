@@ -1,0 +1,3 @@
+package com.arielmoon.kitsunefixture;
+import android.app.Activity;import android.os.Bundle;import android.widget.TextView;import java.io.*;
+public class Fixture extends Activity {public void onCreate(Bundle b){super.onCreate(b);try{try(FileOutputStream out=new FileOutputStream(new File(getCacheDir(),"temporary.bin"))){byte[] data=new byte[1024*1024];for(int i=0;i<8;i++)out.write(data);}try(FileOutputStream out=openFileOutput("keep.txt",MODE_PRIVATE)){out.write("PRESERVE".getBytes("UTF-8"));}getSharedPreferences("account",0).edit().putString("token","TEST_ONLY").commit();}catch(Exception e){throw new RuntimeException(e);}TextView t=new TextView(this);t.setText("Fixture ready");setContentView(t);}}
