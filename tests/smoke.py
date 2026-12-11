@@ -10,8 +10,8 @@ def find(text, contains=False, timeout=45):
     while time.monotonic()<end:
         try:
             for n in snapshot().iter('node'):
-                t=n.get('text','')
-                if (text in t if contains else t==text):
+                t=n.get('text','').casefold(); expected=text.casefold()
+                if (expected in t if contains else t==expected):
                     return n
         except (subprocess.CalledProcessError,ET.ParseError):
             pass
