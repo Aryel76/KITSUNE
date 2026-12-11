@@ -13,6 +13,12 @@ def find(text,partial=False,timeout=70):
                 if text.casefold() in t if partial else t==text.casefold():return n
         except (subprocess.CalledProcessError,ET.ParseError):pass
         time.sleep(1)
+    try:
+        print('Last UI:', ET.tostring(root, encoding='unicode'))
+        print('Accessibility:', adb('shell','dumpsys','accessibility'))
+        print('Activity:', adb('shell','dumpsys','activity','activities')[-12000:])
+        print('Errors:', adb('logcat','-d','-s','AndroidRuntime:E')[-12000:])
+    except Exception: pass
     raise AssertionError('Not found: '+text)
 def tap(text,partial=False):
     n=find(text,partial);a,b,c,d=map(int,re.findall(r'\d+',n.get('bounds','')))
@@ -28,9 +34,14 @@ def main():
     assert adb('shell','run-as',FIX,'cat','files/keep.txt')=='PRESERVE'
     assert 'temporary.bin' in adb('shell','run-as',FIX,'ls','cache')
     adb('shell','appops','set',PKG,'GET_USAGE_STATS','allow')
-    adb('shell','settings','put','secure','enabled_accessibility_services',PKG+'/.CacheService')
+    adb('shell','settings','put','secure','enabled_accessibility_services',PKG+'/'+PKG+'.CacheService')
     adb('shell','settings','put','secure','accessibility_enabled','1')
-    time.sleep(3)
+    for attempt in range(30):
+        state=adb('shell','dumpsys','accessibility')
+        if any('CacheService' in line and ('bound' in line.lower() or 'AccessibilityService' in line) for line in state.splitlines()): break
+        time.sleep(1)
+    print('Accessibility state:', state)
+    time.sleep(5)
     adb('shell','am','start','-W','-n',PKG+'/.MainActivity')
     tap('Analizar celular')
     find('Limpieza rápida')
