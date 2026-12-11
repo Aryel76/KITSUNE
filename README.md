@@ -1,2 +1,4 @@
-# KITSUNE 3.0 · ARIELMOON
+# KITSUNE 3.1 · ARIELMOON
 Rediseño funcional inspirado en Files by Google, SD Maid SE y gestores de apps. Código propio. Escaneo del almacenamiento compartido con autorización explícita; archivos temporales, APK, grandes y duplicados exactos con límites de análisis. Sin eliminación automática. Acciones directas con Shizuku ADB; las apps críticas se protegen, solo una lista conservadora de apps preinstaladas admite operaciones avanzadas. La caché se limpia solo cuando el comando cache-only es admitido, nunca se recurre a borrar datos. No se accede a datos privados. Android 8+; Shizuku requiere activación independiente. SDK de Shizuku: https://github.com/RikkaApps/Shizuku-API (conservar avisos de dependencia). APK de prueba, firma de depuración.
+
+3.1: limpieza unificada, protección de duplicados, servicio Shizuku restringido y publicación condicionada a prueba de emulador. Sin eliminación de apps del sistema: desactivación reversible. Caché directa solo en Android 13+ cuando el comando declara soporte.
